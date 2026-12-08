@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "LibSerif";
+    src: url("file:///usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #F3F0EA;
+  }
+  .stage {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    background: #F3F0EA;
+  }
+  svg.arch {
+    position: absolute;
+    inset: 0;
+    width: 1200px;
+    height: 630px;
+    display: block;
+  }
+  h1 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 268px;
+    margin: 0;
+    padding: 0 0 0 0.22em;
+    text-align: center;
+    font-family: "LibSerif", "Liberation Serif", "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 104px;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    color: #F3F0EA;
+  }
+  .rule {
+    position: absolute;
+    left: 50%;
+    top: 392px;
+    width: 72px;
+    height: 2px;
+    margin-left: -36px;
+    background: #F3F0EA;
+  }
+  .tree {
+    position: absolute;
+    left: 50%;
+    top: 418px;
+    width: 54px;
+    height: 78px;
+    margin-left: -27px;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <svg class="arch" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="1200" height="630" fill="#F3F0EA"/>
+      <!-- vault: spruce courtyard under a barrel glass roof -->
+      <path fill="#1F4A3A" d="M170 468 A430 430 0 0 1 1030 468 L1030 548 L170 548 Z"/>
+      <!-- side piers, slightly darker ink so the opening reads as architecture -->
+      <path fill="#1A1916" d="M170 468 H214 V548 H170 Z"/>
+      <path fill="#1A1916" d="M986 468 H1030 V548 H986 Z"/>
+      <!-- glazing bars, kept outside the word -->
+      <path fill="none" stroke="#F3F0EA" stroke-width="2" d="M250 468 V318"/>
+      <path fill="none" stroke="#F3F0EA" stroke-width="2" d="M950 468 V318"/>
+      <path fill="none" stroke="#F3F0EA" stroke-width="2" d="M214 360 A386 386 0 0 1 986 360"/>
+      <!-- floor -->
+      <path fill="#1A1916" d="M150 548 H1050 V554 H150 Z"/>
+    </svg>
+    <h1>ATRIUM</h1>
+    <div class="rule"></div>
+    <svg class="tree" viewBox="0 0 54 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="#F3F0EA" d="M25 78 H29 V46 H25 Z"/>
+      <path fill="#F3F0EA" d="M27 50 C14 48 8 34 16 22 C18 36 24 42 27 46 C30 42 36 36 38 22 C46 34 40 48 27 50 Z"/>
+      <path fill="#F3F0EA" d="M27 34 C18 30 16 16 24 6 C24 20 26 26 27 30 C28 26 30 20 30 6 C38 16 36 30 27 34 Z"/>
+    </svg>
+  </div>
+</body>
+</html>

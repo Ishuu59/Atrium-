@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Atrium — Campus service desk",
+      "hasCanvas": false,
+      "bodyTextLen": 23,
+      "bodyTextHash": "27d895589ecc025503333f4c02ade1e8c9f1fe8738e46ec09cb8acb210855dc7",
+      "bodyTextPrefix": "Atrium Opening the desk",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Atrium — Campus service desk",
+      "hasCanvas": false,
+      "bodyTextLen": 23,
+      "bodyTextHash": "27d895589ecc025503333f4c02ade1e8c9f1fe8738e46ec09cb8acb210855dc7",
+      "bodyTextPrefix": "Atrium Opening the desk",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
