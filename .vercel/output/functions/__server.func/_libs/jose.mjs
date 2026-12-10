@@ -1,4 +1,4 @@
-import { $ as validateAlgorithms, At as checkCryptoKey, Ct as JWEInvalid, Et as JWTClaimValidationFailed, Ft as encode, It as uint32be, J as validateClaimsSet, Lt as uint64be, Mt as checkUsage, Nt as concat, Ot as JWTInvalid, Pt as decoder, Q as JWS_RECOGNIZED, St as JWEDecryptionFailed, Tt as JWSInvalid, X as sign, Y as jwsAlgorithm, Z as JWE_RECOGNIZED, _t as isCryptoKey, at as jwkToKey, bt as JOSEAlgNotAllowed, ct as digest, dt as unprotected, et as validateCrit, ft as isDisjoint, gt as assertCryptoKey, ht as encode$1, it as prepareKey, jt as checkModulusLength, kt as invalidKeyInput, lt as encodeBase64url, mt as isObject, nt as jweAlgorithm, ot as assertNotSet, pt as isJWK, q as JWTClaimsBuilder, rt as jweEncryption, st as decodeBase64url, tt as validateCritDuplicates, ut as parseJoseHeader, vt as isKeyLike, wt as JWKInvalid, xt as JOSENotSupported, yt as isKeyObject } from "./@better-auth/core+[...].mjs";
+import { $ as jweAlgorithm, At as concat, Ct as JWTClaimValidationFailed, Dt as checkCryptoKey, Et as invalidKeyInput, G as validateClaimsSet, J as JWE_RECOGNIZED, K as jwsAlgorithm, Mt as encode, Nt as uint32be, Ot as checkModulusLength, Pt as uint64be, Q as validateCritDuplicates, St as JWSInvalid, Tt as JWTInvalid, W as JWTClaimsBuilder, X as validateAlgorithms, Y as JWS_RECOGNIZED, Z as validateCrit, _t as JOSEAlgNotAllowed, at as digest, bt as JWEInvalid, ct as unprotected, dt as isObject, et as jweEncryption, ft as encode$1, gt as isKeyObject, ht as isKeyLike, it as decodeBase64url, jt as decoder, kt as checkUsage, lt as isDisjoint, mt as isCryptoKey, nt as jwkToKey, ot as encodeBase64url, pt as assertCryptoKey, q as sign, rt as assertNotSet, st as parseJoseHeader, tt as prepareKey, ut as isJWK, vt as JOSENotSupported, xt as JWKInvalid, yt as JWEDecryptionFailed } from "./@better-auth/core+[...].mjs";
 //#region node_modules/jose/dist/webapi/lib/content_encryption.js
 var generateCek = (enc) => crypto.getRandomValues(new Uint8Array(enc.cekBits >> 3));
 function checkCekLength(cek, expected) {
@@ -982,4 +982,19 @@ async function calculateJwkThumbprint(key, digestAlgorithm) {
 	return encode$1(await digest(digestAlgorithm, data));
 }
 //#endregion
-export { jwtDecrypt as i, EncryptJWT as n, SignJWT as r, calculateJwkThumbprint as t };
+//#region node_modules/jose/dist/webapi/util/decode_protected_header.js
+function decodeProtectedHeader(token) {
+	let protectedB64u;
+	if (typeof token === "string") {
+		const parts = token.split(".");
+		if (parts.length === 3 || parts.length === 5) [protectedB64u] = parts;
+	} else if (typeof token === "object" && token) {
+		if ("protected" in token) protectedB64u = token.protected;
+		else throw new TypeError("Token does not contain a Protected Header");
+	}
+	const invalid = "Invalid Token or Protected Header formatting";
+	if (typeof protectedB64u !== "string" || !protectedB64u) throw new TypeError(invalid);
+	return parseJoseHeader(protectedB64u, TypeError, invalid);
+}
+//#endregion
+export { jwtDecrypt as a, SignJWT as i, calculateJwkThumbprint as n, EncryptJWT as r, decodeProtectedHeader as t };

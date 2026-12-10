@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/login-ym78GEM_.js","assets/rolldown-runtime-hePW80VL.js","assets/client-DYlQFM7I.js","assets/campus-context-CDYZjXli.js","assets/shell-DiHeH85E.js"])))=>i.map(i=>d[i]);
-import{w as e}from"./campus-context-CDYZjXli.js";import{n as t,t as n}from"./lazyRouteComponent-C6f6P6Ad.js";var r=t(`/login`)({validateSearch:e=>({mode:e.mode===`up`?`up`:`in`}),component:n(()=>e(()=>import(`./login-ym78GEM_.js`),__vite__mapDeps([0,1,2,3,4])),`component`)});export{r as t};

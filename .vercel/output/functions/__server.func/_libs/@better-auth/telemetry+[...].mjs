@@ -1,20 +1,12 @@
-import { H as base64Url, V as base64, cn as logger, dn as env, en as createRandomStringGenerator, fn as getBooleanEnvVar, gn as isTest, pn as getEnvVar, rn as betterFetch, un as ENV } from "./core+[...].mjs";
+import { Gn as toBufferSource, I as getWebcryptoSubtle, Un as base64, Wn as base64Url, Xn as betterFetch, _r as isTest, cr as logger, dr as ENV, fr as env, mr as getEnvVar, pr as getBooleanEnvVar, qn as createRandomStringGenerator, vr as getRuntimeName, yr as isWorkerd } from "./core+[...].mjs";
 import fs from "node:fs";
 import path from "node:path";
 import fsPromises from "node:fs/promises";
 import os from "node:os";
-//#region node_modules/@better-auth/utils/dist/index.mjs
-function getWebcryptoSubtle() {
-	const cr = typeof globalThis !== "undefined" && globalThis.crypto;
-	if (cr && typeof cr.subtle === "object" && cr.subtle != null) return cr.subtle;
-	throw new Error("crypto.subtle must be defined");
-}
-//#endregion
 //#region node_modules/@better-auth/utils/dist/hash.mjs
 function createHash(algorithm, encoding) {
 	return { digest: async (input) => {
-		const encoder = new TextEncoder();
-		const data = typeof input === "string" ? encoder.encode(input) : input;
+		const data = toBufferSource(input);
 		const hashBuffer = await getWebcryptoSubtle().digest(algorithm, data);
 		if (encoding === "hex") return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
 		if (encoding === "base64" || encoding === "base64url" || encoding === "base64urlnopad") {
@@ -227,20 +219,21 @@ function isCI() {
 	return env.CI !== "false" && ("BUILD_ID" in env || "BUILD_NUMBER" in env || "CI" in env || "CI_APP_ID" in env || "CI_BUILD_ID" in env || "CI_BUILD_NUMBER" in env || "CI_NAME" in env || "CONTINUOUS_INTEGRATION" in env || "RUN_ID" in env);
 }
 function detectRuntime() {
-	if (typeof Deno !== "undefined") return {
-		name: "deno",
+	const name = getRuntimeName();
+	if (name === "deno") return {
+		name,
 		version: Deno?.version?.deno ?? null
 	};
-	if (typeof Bun !== "undefined") return {
-		name: "bun",
+	if (name === "bun") return {
+		name,
 		version: Bun?.version ?? null
 	};
-	if (typeof process !== "undefined" && process?.versions?.node) return {
-		name: "node",
+	if (name === "node") return {
+		name,
 		version: process.versions.node ?? null
 	};
 	return {
-		name: "edge",
+		name: name ?? "edge",
 		version: null
 	};
 }
@@ -322,7 +315,7 @@ async function detectSystemInfo() {
 function getVendor() {
 	const env = process.env;
 	const hasAny = (...keys) => keys.some((k) => Boolean(env[k]));
-	if (hasAny("CF_PAGES", "CF_PAGES_URL", "CF_ACCOUNT_ID") || typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers") return "cloudflare";
+	if (hasAny("CF_PAGES", "CF_PAGES_URL", "CF_ACCOUNT_ID") || isWorkerd()) return "cloudflare";
 	if (hasAny("VERCEL", "VERCEL_URL", "VERCEL_ENV")) return "vercel";
 	if (hasAny("NETLIFY", "NETLIFY_URL")) return "netlify";
 	if (hasAny("RENDER", "RENDER_URL", "RENDER_INTERNAL_HOSTNAME", "RENDER_SERVICE_ID")) return "render";
@@ -444,11 +437,13 @@ async function createTelemetry(options, context) {
 	if (!telemetryEndpoint && !context?.customTrack) return { publish: noop };
 	const track = async (event) => {
 		if (context?.customTrack) await context.customTrack(event).catch(logger.error);
-		else if (telemetryEndpoint) if (debugEnabled) logger.info("telemetry event", JSON.stringify(event, null, 2));
-		else await betterFetch(telemetryEndpoint, {
-			method: "POST",
-			body: event
-		}).catch(logger.error);
+		else if (telemetryEndpoint) {
+			if (debugEnabled) logger.info("telemetry event", JSON.stringify(event, null, 2));
+			else await betterFetch(telemetryEndpoint, {
+				method: "POST",
+				body: event
+			}).catch(logger.error);
+		}
 	};
 	const isEnabled = async () => {
 		const telemetryEnabled = options.telemetry?.enabled !== void 0 ? options.telemetry.enabled : false;
@@ -456,22 +451,20 @@ async function createTelemetry(options, context) {
 	};
 	const enabled = await isEnabled();
 	let anonymousId;
-	if (enabled) {
-		anonymousId = await getProjectId(typeof options.baseURL === "string" ? options.baseURL : void 0);
-		track({
-			type: "init",
-			payload: {
-				config: await getTelemetryAuthConfig(options, context),
-				runtime: detectRuntime(),
-				database: await detectDatabaseNode(),
-				framework: await detectFrameworkNode(),
-				environment: detectEnvironment(),
-				systemInfo: await detectSystemInfo(),
-				packageManager: detectPackageManager()
-			},
-			anonymousId
-		});
-	}
+	if (enabled) anonymousId = await getProjectId(typeof options.baseURL === "string" ? options.baseURL : void 0).catch(() => void 0);
+	if (anonymousId) track({
+		type: "init",
+		payload: {
+			config: await getTelemetryAuthConfig(options, context),
+			runtime: detectRuntime(),
+			database: await detectDatabaseNode(),
+			framework: await detectFrameworkNode(),
+			environment: detectEnvironment(),
+			systemInfo: await detectSystemInfo(),
+			packageManager: detectPackageManager()
+		},
+		anonymousId
+	});
 	return { publish: async (event) => {
 		if (!enabled) return;
 		if (!anonymousId) anonymousId = await getProjectId(typeof options.baseURL === "string" ? options.baseURL : void 0);
@@ -483,4 +476,4 @@ async function createTelemetry(options, context) {
 	} };
 }
 //#endregion
-export { createHash as n, getWebcryptoSubtle as r, createTelemetry as t };
+export { createHash as n, createTelemetry as t };
